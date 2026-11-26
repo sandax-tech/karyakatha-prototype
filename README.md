@@ -63,14 +63,3 @@ English is the default interface language. Workers can change their preferred la
 - A negative balance is possible if more money was recorded as received than calculated as earned.
 
 This is a record-keeping estimate, not a legal determination of wages owed. Real wage rules may depend on contracts, local law, breaks, holidays and other factors.
-
-## GitHub submission checklist
-
-1. Create a **public** GitHub repository named `karyakatha-prototype`.
-2. Upload all files and folders from this project.
-3. Confirm `docker-compose.yml` is at the repository root.
-4. In the repository, open the README and check that the Docker command is visible.
-5. Test `docker compose up --build` on your machine before submitting.
-6. Share the public repository URL with the hackathon.
-
-No secret keys or `.env` file are required.
