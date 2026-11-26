@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KaryaKatha — Your work. Your record.</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">K</div>
+    <div>
+      <h1>KaryaKatha</h1>
+      <p data-i18n="tagline">Your work. Your record.</p>
+    </div>
+    <span class="demo-label" data-i18n="prototype">PROTOTYPE</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" data-i18n="wageTracker">WAGE TRACKER</p>
+        <h2><span id="welcome-text">Welcome back</span>, <span id="worker-name">Ramesh</span> 👋</h2>
+        <p data-i18n="welcomeSub">Speak or type to keep a simple record of your work and payments.</p>
+      </div>
+      <button class="secondary" id="edit-profile" data-i18n="editProfile">Edit profile</button>
+    </section>
+
+    <section class="voice-card">
+      <div class="voice-heading">
+        <div>
+          <p class="eyebrow" data-i18n="voiceAssistant">VOICE ASSISTANT</p>
+          <h2 data-i18n="whatRecord">What would you like to record?</h2>
+        </div>
+        <span class="mic-icon">🎙️</span>
+      </div>
+      <p class="muted" data-i18n="tryExamples">Try: “I worked from 9 AM to 6 PM today” or “I received ₹500 advance”.</p>
+      <div class="voice-controls">
+        <button id="speak-button" class="primary"><span data-i18n="startSpeaking">🎙️ Start speaking</span></button>
+        <span id="voice-status" role="status" data-i18n="voiceReady">Voice input is ready when supported by your browser.</span>
+      </div>
+      <label for="voice-text" data-i18n="orType">Or type what you want to record</label>
+      <div class="text-command">
+        <input id="voice-text" data-i18n-placeholder="commandPlaceholder" placeholder="Example: I worked from 9 AM to 6 PM today">
+        <button id="process-command" class="primary" data-i18n="review">Review</button>
+      </div>
+      <p class="small muted" data-i18n="voiceNote">Voice recognition uses your browser. No external AI key is required. Always review details before saving.</p>
+      <div id="review-panel" class="review-panel hidden">
+        <h3 data-i18n="reviewBeforeSave">Review before saving</h3>
+        <p id="review-message"></p>
+        <div class="review-actions">
+          <button id="confirm-command" class="primary" data-i18n="confirmSave">Confirm and save</button>
+          <button id="cancel-command" class="secondary" data-i18n="cancel">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Wage summary">
+      <article class="stat-card">
+        <p data-i18n="totalEarned">Total earned</p>
+        <strong id="total-earned">₹0</strong>
+        <span data-i18n="workOvertime">Work + overtime</span>
+      </article>
+      <article class="stat-card">
+        <p data-i18n="paymentsReceived">Payments received</p>
+        <strong id="total-received">₹0</strong>
+        <span data-i18n="paymentsAdvances">Payments + advances</span>
+      </article>
+      <article class="stat-card highlight">
+        <p data-i18n="estimatedBalance">Estimated balance</p>
+        <strong id="outstanding">₹0</strong>
+        <span data-i18n="earnedMinusReceived">Earned minus received</span>
+      </article>
+    </section>
+
+    <section class="two-column">
+      <article class="panel">
+        <div class="panel-title">
+          <div><p class="eyebrow" data-i18n="workDiary">WORK DIARY</p><h2 data-i18n="recordWorkday">Record a workday</h2></div>
+          <span>🧰</span>
+        </div>
+        <form id="work-form">
+          <label><span data-i18n="date">Date</span><input type="date" id="work-date" required></label>
+          <div class="form-row">
+            <label><span data-i18n="startedAt">Started at</span><input type="time" id="start-time" value="09:00" required></label>
+            <label><span data-i18n="finishedAt">Finished at</span><input type="time" id="end-time" value="18:00" required></label>
+          </div>
+          <label><span data-i18n="breakMinutes">Break (minutes)</span><input type="number" id="break-minutes" min="0" max="720" value="60"></label>
+          <label><span data-i18n="noteOptional">Note (optional)</span><input type="text" id="work-note" data-i18n-placeholder="sitePlaceholder" placeholder="e.g. Site name or task"></label>
+          <button class="primary full" type="submit" data-i18n="saveWorkday">Save workday</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-title">
+          <div><p class="eyebrow" data-i18n="paymentDiary">PAYMENT DIARY</p><h2 data-i18n="recordMoney">Record money received</h2></div>
+          <span>💰</span>
+        </div>
+        <form id="payment-form">
+          <label><span data-i18n="date">Date</span><input type="date" id="payment-date" required></label>
+          <label><span data-i18n="amount">Amount (₹)</span><input type="number" id="payment-amount" min="1" step="1" placeholder="500" required></label>
+          <label><span data-i18n="type">Type</span>
+            <select id="payment-type">
+              <option value="Payment" data-i18n="payment">Payment</option>
+              <option value="Advance" data-i18n="advance">Advance</option>
+            </select>
+          </label>
+          <label><span data-i18n="noteOptional">Note (optional)</span><input type="text" id="payment-note" data-i18n-placeholder="paymentPlaceholder" placeholder="e.g. Received from contractor"></label>
+          <button class="primary full" type="submit" data-i18n="savePayment">Save payment</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <div><p class="eyebrow" data-i18n="yourRecords">YOUR RECORDS</p><h2 data-i18n="recentWorkdays">Recent workdays</h2></div>
+        <span>📅</span>
+      </div>
+      <div id="work-list" class="record-list"><p class="empty" data-i18n="noWorkdays">No workdays recorded yet.</p></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <div><p class="eyebrow" data-i18n="moneyReceived">MONEY RECEIVED</p><h2 data-i18n="paymentHistory">Payment history</h2></div>
+        <span>🧾</span>
+      </div>
+      <div id="payment-list" class="record-list"><p class="empty" data-i18n="noPayments">No payments recorded yet.</p></div>
+    </section>
+
+    <section class="panel profile-panel hidden" id="profile-panel">
+      <div class="panel-title"><div><p class="eyebrow" data-i18n="settings">SETTINGS</p><h2 data-i18n="workerProfile">Worker profile</h2></div></div>
+      <form id="profile-form">
+        <label><span data-i18n="name">Name</span><input id="profile-name" required></label>
+        <label><span data-i18n="occupation">Occupation</span><input id="profile-occupation" required></label>
+        <label><span data-i18n="preferredLanguage">Preferred language</span>
+          <select id="profile-language">
+            <option selected>English</option><option>Hindi</option><option>Kannada</option>
+            <option>Tamil</option><option>Telugu</option><option>Bengali</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label><span data-i18n="dailyWage">Daily wage (₹)</span><input type="number" id="daily-wage" min="0" required></label>
+          <label><span data-i18n="standardHours">Standard hours/day</span><input type="number" id="standard-hours" min="1" step="0.5" required></label>
+        </div>
+        <label><span data-i18n="overtimeRate">Overtime rate (₹/hour)</span><input type="number" id="overtime-rate" min="0" required></label>
+        <button class="primary full" type="submit" data-i18n="saveProfile">Save profile</button>
+      </form>
+    </section>
+
+    <p id="toast" class="toast" role="status"></p>
+    <footer data-i18n="footerNote">Prototype only · Balance is an estimate based on the details entered. It is not a legal wage calculation.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
