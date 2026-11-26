@@ -1,0 +1,14 @@
+services:
+  karyakatha:
+    build: .
+    container_name: karyakatha-prototype
+    ports:
+      - "8000:8000"
+    environment:
+      KARYAKATHA_DB: /data/karyakatha.db
+    volumes:
+      - karyakatha_data:/data
+    restart: unless-stopped
+
+volumes:
+  karyakatha_data:
